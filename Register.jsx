@@ -1,4 +1,0 @@
-import { Link } from "react-router-dom";
-export default function Register() {
-  return <section className="form-wrap"><form className="form-card" onSubmit={e => e.preventDefault()}><span className="eyebrow">REJOIGNEZ NEXORA GLOBAL</span><h1>Créer un compte</h1><label>Nom complet<input required placeholder="Votre nom" /></label><label>Adresse e-mail<input type="email" required placeholder="vous@exemple.com" /></label><label>Mot de passe<input type="password" minLength="8" required placeholder="8 caractères minimum" /></label><label>Type de compte<select><option>Client</option><option>Vendeur</option></select></label><label>Code de parrainage (facultatif)<input placeholder="Code de votre parrain" /></label><button className="button button-green" type="submit">Créer mon compte</button><p>Déjà inscrit ? <Link to="/connexion">Se connecter</Link></p><small>Inscription de démonstration : aucun compte n'est encore créé.</small></form></section>;
-}
