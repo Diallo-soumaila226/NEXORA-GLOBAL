@@ -1,0 +1,41 @@
+.security-page {
+  min-height: 70vh;
+  display: grid;
+  place-items: center;
+  padding: 2rem 1rem;
+  color: #172033;
+}
+.security-panel {
+  width: min(100%, 34rem);
+  padding: 2rem;
+  border: 1px solid #dce2eb;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 12px 36px rgba(20, 35, 60, .08);
+}
+.security-eyebrow {
+  color: #52627a;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+.security-panel h1 { margin: .5rem 0 1rem; }
+.security-details { display: grid; grid-template-columns: 1fr; gap: .35rem; }
+.security-details dt { color: #64748b; font-size: .85rem; }
+.security-details dd { margin: 0 0 .8rem; overflow-wrap: anywhere; font-weight: 600; }
+.security-id { font-size: .8rem; }
+.security-note { color: #52627a; font-size: .9rem; line-height: 1.5; }
+.security-button, .security-link {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: .75rem 1rem;
+  border: 0;
+  border-radius: .6rem;
+  background: #173b70;
+  color: #fff;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.security-loading { padding: 2rem; text-align: center; }
+.security-error { color: #b42318; }
