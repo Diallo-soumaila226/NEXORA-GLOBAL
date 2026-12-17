@@ -1,4 +1,0 @@
-import { Store, PackagePlus, ClipboardList } from "lucide-react";
-export default function Seller() {
-  return <section className="section page-section"><span className="eyebrow">ESPACE PROFESSIONNEL</span><h1 className="page-title">Espace vendeur</h1><p className="lead">Préparez votre boutique, vos produits et le suivi de vos commandes.</p><div className="dashboard-grid"><article><Store /><h3>Ma boutique</h3><p>Profil public et informations commerciales.</p></article><article><PackagePlus /><h3>Mes produits</h3><p>Création, modification et disponibilité des produits.</p></article><article><ClipboardList /><h3>Mes commandes</h3><p>Préparation, expédition et suivi de livraison.</p></article></div><div className="notice">Espace d'interface uniquement. Les opérations vendeur seront reliées à l'authentification et à la base de données dans les prochaines étapes.</div></section>;
-}
