@@ -1,0 +1,13 @@
+.nx-support{max-width:900px;margin:24px auto;padding:24px;color:#183328;background:#fff;border:1px solid #e5ebe6;border-radius:18px}
+.nx-support__header{margin-bottom:22px}.nx-support__eyebrow{color:#b18a35;font-size:12px;font-weight:800;letter-spacing:.14em}
+.nx-support h2{margin:5px 0;font-size:clamp(24px,4vw,32px)}.nx-support h3{margin:24px 0 12px}
+.nx-support__form{display:grid;gap:14px}.nx-support label{display:grid;gap:7px;font-weight:650}
+.nx-support input,.nx-support select,.nx-support textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid #ccd8cf;border-radius:10px;background:#fff;color:inherit;font:inherit}
+.nx-support button{justify-self:start;border:0;border-radius:10px;padding:12px 18px;background:#075331;color:#fff;font-weight:750;cursor:pointer}
+.nx-support button:disabled{opacity:.6;cursor:wait}.nx-support__ticket{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #e7ece8}
+.nx-support__ticket div{display:grid;gap:5px}.nx-support small,.nx-support__muted{color:#68786e;font-size:12px}
+.nx-support__status{white-space:nowrap;padding:5px 9px;border-radius:99px;background:#edf4ee;font-size:12px;font-weight:700}
+.nx-support__status--closed{background:#eee}.nx-support__status--in_progress{background:#fff4d9}
+.nx-support__error{color:#a32121}.nx-support__success{color:#176b3c}.nx-support__message{padding:12px;margin:10px 0;background:#f4f7f4;border-radius:12px}
+.nx-support__message p{white-space:pre-wrap;margin:0 0 8px}.nx-support__reply{display:grid;gap:10px;margin-top:16px}
+.nx-support__admin-ticket select{max-width:160px}@media(max-width:560px){.nx-support{margin:12px;padding:16px}.nx-support__ticket{align-items:flex-start;flex-direction:column}}
