@@ -1,1 +1,184 @@
-.ng-rating-stars{display:inline-flex;align-items:center;gap:.12rem}.ng-star{border:0;background:none;padding:0 .08rem;color:#b9bec7;cursor:default;line-height:1}.ng-star:disabled{opacity:1}.ng-star.is-active{color:#e0a326}.ng-rating-number{font-size:.82rem;color:#626b78;margin-left:.35rem}.ng-review-card,.ng-review-form{border:1px solid #e2e6ec;border-radius:12px;padding:1rem;margin:.8rem 0;background:#fff}.ng-review-card__top,.ng-review-summary{display:flex;align-items:center;gap:.8rem;justify-content:space-between}.ng-review-card time,.ng-review-card small,.ng-review-form small{color:#687385;font-size:.82rem}.ng-review-card h4{margin:.7rem 0 .3rem}.ng-review-card p{white-space:pre-wrap;line-height:1.55}.ng-verified{color:#18794e!important}.ng-review-photos{display:flex;gap:.5rem;flex-wrap:wrap}.ng-review-photos img{width:88px;height:88px;object-fit:cover;border-radius:8px}.ng-review-summary{justify-content:flex-start;margin:.7rem 0 1rem}.ng-review-summary>strong{font-size:1.8rem}.ng-review-form{display:grid;gap:.85rem;max-width:620px}.ng-review-form label,.ng-admin-reviews label{display:grid;gap:.4rem;font-weight:600}.ng-review-form input,.ng-review-form textarea,.ng-admin-reviews select{width:100%;padding:.7rem;border:1px solid #cbd2dc;border-radius:8px;font:inherit}.ng-review-form button,.ng-review-actions button{border:0;border-radius:8px;padding:.7rem 1rem;background:#174b8a;color:#fff;cursor:pointer}.ng-review-form button:disabled,.ng-review-actions button:disabled{opacity:.55;cursor:not-allowed}.ng-review-actions{display:flex;gap:.6rem}.ng-review-actions .ng-danger{background:#a52b35}.ng-admin-reviews{max-width:900px;margin:auto;padding:1rem}
+/* NEXORA GLOBAL — LOT 16: product reviews */
+.nx-review-form,
+.nx-review-list,
+.nx-review-summary {
+  color: #202633;
+  font-family: inherit;
+}
+
+.nx-review-form {
+  display: grid;
+  gap: 12px;
+  max-width: 680px;
+  padding: 20px;
+  border: 1px solid #e5e8ef;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.nx-review-form h3,
+.nx-review-list h3 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+.nx-rating-picker {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.nx-rating-picker legend,
+.nx-review-label {
+  display: block;
+  margin-bottom: 7px;
+  font-weight: 600;
+}
+
+.nx-stars {
+  display: flex;
+  gap: 5px;
+}
+
+.nx-star {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #c7cbd3;
+  cursor: pointer;
+  font-size: 1.9rem;
+  line-height: 1;
+}
+
+.nx-star.is-active,
+.nx-stars-static {
+  color: #e6a400;
+}
+
+.nx-review-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  padding: 11px 12px;
+  border: 1px solid #d8dde6;
+  border-radius: 9px;
+  font: inherit;
+}
+
+.nx-review-form textarea:focus,
+.nx-star:focus-visible,
+.nx-review-submit:focus-visible,
+.nx-review-pagination button:focus-visible {
+  outline: 3px solid #9bbcff;
+  outline-offset: 2px;
+}
+
+.nx-review-meta {
+  margin-top: -8px;
+  color: #697386;
+  text-align: right;
+  font-size: .8rem;
+}
+
+.nx-review-submit,
+.nx-review-pagination button {
+  width: fit-content;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #183b72;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.nx-review-submit:disabled,
+.nx-review-pagination button:disabled {
+  cursor: not-allowed;
+  opacity: .55;
+}
+
+.nx-review-message,
+.nx-review-muted,
+.nx-review-error {
+  margin: 4px 0 0;
+  color: #596579;
+}
+
+.nx-review-error {
+  color: #b42318;
+}
+
+.nx-review-summary {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 0;
+}
+
+.nx-review-average {
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.nx-review-summary p {
+  margin: 4px 0 0;
+  color: #697386;
+  font-size: .9rem;
+}
+
+.nx-stars-static {
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.nx-review-list {
+  display: grid;
+  gap: 14px;
+}
+
+.nx-review-list h3 span {
+  color: #697386;
+  font-weight: 400;
+}
+
+.nx-review-item {
+  padding: 15px 0;
+  border-bottom: 1px solid #e8ebf0;
+}
+
+.nx-review-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.nx-review-item time {
+  color: #697386;
+  font-size: .82rem;
+}
+
+.nx-review-item p {
+  margin: 9px 0 0;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.nx-review-pagination {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nx-review-pagination span {
+  color: #697386;
+  font-size: .9rem;
+}
+
+@media (max-width: 520px) {
+  .nx-review-form { padding: 15px; }
+  .nx-review-item-top { align-items: flex-start; flex-direction: column; }
+}
