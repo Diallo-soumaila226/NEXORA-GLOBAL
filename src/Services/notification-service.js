@@ -2,7 +2,7 @@ import { supabase } from "../lib/supabase";
 
 const TABLE = "ng_notifications";
 
-export async function getNotifications({ limit = 50, unreadOnly = false } = {}) {
+export async function listNotifications({ limit = 30, unreadOnly = false } = {}) {
   let query = supabase.from(TABLE).select("*").order("created_at", { ascending: false }).limit(limit);
   if (unreadOnly) query = query.is("read_at", null);
   const { data, error } = await query;
@@ -10,7 +10,7 @@ export async function getNotifications({ limit = 50, unreadOnly = false } = {}) 
   return data ?? [];
 }
 
-export async function getUnreadNotificationCount() {
+export async function countUnreadNotifications() {
   const { count, error } = await supabase
     .from(TABLE).select("id", { count: "exact", head: true }).is("read_at", null);
   if (error) throw error;
@@ -18,9 +18,10 @@ export async function getUnreadNotificationCount() {
 }
 
 export async function markNotificationRead(id) {
-  const { error } = await supabase.from(TABLE)
-    .update({ read_at: new Date().toISOString() }).eq("id", id).is("read_at", null);
+  const { data, error } = await supabase.from(TABLE)
+    .update({ read_at: new Date().toISOString() }).eq("id", id).select().single();
   if (error) throw error;
+  return data;
 }
 
 export async function markAllNotificationsRead() {
@@ -29,10 +30,20 @@ export async function markAllNotificationsRead() {
   if (error) throw error;
 }
 
-export async function createAdminNotification({ recipientId, type = "general", title, message, data = {} }) {
-  const { data: id, error } = await supabase.rpc("ng_admin_create_notification", {
-    p_recipient_id: recipientId, p_type: type, p_title: title, p_message: message, p_data: data,
-  });
+export async function createNotification({ userId, role, type, title, message, link = null, metadata = {} }) {
+  if (!userId || !title || !message) throw new Error("Destinataire, titre et message sont obligatoires.");
+  const { data, error } = await supabase.from(TABLE).insert({
+    user_id: userId, target_role: role ?? null, type: type ?? "info",
+    title, message, link, metadata
+  }).select().single();
   if (error) throw error;
-  return id;
+  return data;
+}
+
+export function subscribeToNotifications(onChange) {
+  return supabase.channel(`ng-notifications-${crypto.randomUUID()}`)
+    .on("postgres_changes", {
+      event: "*", schema: "public", table: TABLE
+    }, onChange)
+    .subscribe();
 }
