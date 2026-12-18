@@ -1,0 +1,10 @@
+.ng-review-form,.ng-review-list,.ng-review-moderation{display:grid;gap:1rem;color:var(--ng-text,#172033)}
+.ng-review-form,.ng-review-item,.ng-review-summary{padding:1rem;border:1px solid var(--ng-border,#e2e8f0);border-radius:12px;background:var(--ng-card,#fff)}
+.ng-review-form label{display:grid;gap:.4rem;font-weight:600}
+.ng-review-form input,.ng-review-form textarea,.ng-review-moderation select{box-sizing:border-box;width:100%;padding:.7rem;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
+.ng-review-form>button,.ng-review-actions button,.ng-review-moderation>button{padding:.65rem .9rem;border:0;border-radius:8px;background:var(--ng-primary,#075331);color:white;font:inherit;cursor:pointer}
+.ng-review-stars{display:flex;gap:.25rem}.ng-review-stars button{border:0;background:none;color:#aab2bf;font-size:1.8rem;cursor:pointer}.ng-review-stars button.selected,.ng-review-head span{color:#d29b25}
+.ng-review-summary,.ng-review-head,.ng-review-actions{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}
+.ng-review-summary strong{font-size:1.5rem}.ng-review-item{display:grid;gap:.5rem}.ng-review-item p,.ng-review-item h4{margin:0}.ng-review-item small{color:var(--ng-muted,#64748b)}
+.ng-review-report{justify-self:start;border:0;background:none;text-decoration:underline;color:var(--ng-muted,#64748b);cursor:pointer}
+.ng-review-actions .danger,.ng-review-moderation .danger{background:#a52a2a}
