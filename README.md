@@ -1,43 +1,70 @@
-# NEXORA GLOBAL — LOT 10 : Livraison et logistique
+# NEXORA GLOBAL — LOT 16: Product Reviews
 
-## Contenu
-- Migration Supabase PostgreSQL
-- Composants React : checkout, suivi, statut, vendeur, administration, adresses
-- Service Supabase côté client
-- Helpers de workflow et styles CSS
+This package adds five new files for product reviews. It does not modify `App.jsx`,
+`main.jsx`, or any existing project file.
 
-## Prérequis
-- React
-- @supabase/supabase-js
-- Un projet Supabase déjà configuré
+## Files
+- `review-service.js` — Supabase data operations.
+- `ReviewForm.jsx` — submit a 1–5 star review.
+- `ReviewList.jsx` — list approved reviews with pagination.
+- `ReviewSummary.jsx` — average rating and review count.
+- `reviews.css` — component styling.
 
-## Installation
-1. Copiez `src/features/delivery` dans le dossier `src/features/` de votre application.
-2. Copiez la migration dans `supabase/migrations/`.
-3. Vérifiez le schéma réel des commandes NEXORA avant d'ajouter une clé étrangère sur `deliveries.order_id`.
-4. Exécutez la migration avec votre procédure habituelle Supabase.
-5. Configurez le client au démarrage de l'application :
+## Integration
 
-```js
-import { configureDeliveryService } from "./features/delivery/delivery-service";
-import { supabase } from "./lib/supabase";
+Import the components where your product details are rendered:
 
-configureDeliveryService(supabase);
+```jsx
+import ReviewForm from "./ReviewForm.jsx";
+import ReviewList from "./ReviewList.jsx";
+import ReviewSummary from "./ReviewSummary.jsx";
+
+// supabase = your initialized Supabase client
+// productId = current product ID
+// userId = authenticated user's ID
+<ReviewSummary supabase={supabase} productId={product.id} />
+<ReviewForm
+  supabase={supabase}
+  productId={product.id}
+  userId={user.id}
+  onSubmitted={() => setReviewRefreshKey((key) => key + 1)}
+/>
+<ReviewList
+  supabase={supabase}
+  productId={product.id}
+  refreshKey={reviewRefreshKey}
+/>
 ```
 
-6. Importez les styles dans votre point d'entrée :
+The parent component should initialize `reviewRefreshKey` with React state:
+`const [reviewRefreshKey, setReviewRefreshKey] = useState(0);`
 
-```js
-import "./features/delivery/delivery.css";
-```
+## Supabase table
 
-## Points d'intégration à vérifier
-- La migration laisse volontairement `order_id` sans clé étrangère : le nom et le type de la table des commandes existante doivent être vérifiés.
-- Les écritures sensibles de livraison ne sont pas ouvertes aux clients. Ajoutez des politiques RLS ou des Edge Functions après vérification des rôles et du modèle de permissions du projet.
-- `listAllDeliveries()` ne donne pas de privilèges administrateur : la politique RLS et les claims `app_metadata` doivent être correctement configurés.
-- Le tarif affiché dans le composant checkout est indicatif. Le serveur doit recalculer et valider les frais avant paiement.
-- La preuve de livraison doit être stockée dans un bucket privé avec des règles d'accès adaptées.
-- Testez les politiques RLS avec des comptes client, vendeur, livreur et administrateur avant mise en production.
+Create a `product_reviews` table with:
+- `id` uuid primary key, default `gen_random_uuid()`
+- `product_id` uuid (or the same type as your product primary key), not null
+- `user_id` uuid, not null
+- `rating` integer, not null, check constraint `rating between 1 and 5`
+- `comment` text, default empty string
+- `status` text, not null, default `'pending'`
+- `created_at` timestamptz, not null, default `now()`
 
-## Important
-Ce lot est une base d'intégration générique. Il n'a pas été testé contre le schéma existant de votre dépôt NEXORA GLOBAL, qui n'a pas été fourni dans cette conversation.
+Recommended unique constraint: `unique(product_id, user_id)`.
+
+## Security — important
+
+Enable Row Level Security (RLS). A safe baseline is:
+- Authenticated users may insert only when `user_id = auth.uid()`.
+- Public/anonymous users may select only rows where `status = 'approved'`.
+- Only trusted administrators may update `status` or delete reviews.
+
+Enforce moderation permissions in Supabase RLS policies. Client-side code is not
+a security boundary. Adapt the `product_id` type and policies to your existing schema.
+
+## Notes
+
+`getReviewSummary` currently calculates from the first 1,000 approved reviews.
+For products with very high review volume, replace it with a database view or
+server-side aggregate query. Test imports, table names, and RLS against your
+existing project before deployment.
