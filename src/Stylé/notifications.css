@@ -1,0 +1,32 @@
+/* NEXORA GLOBAL — LOT 17 */
+.ng-notification-anchor{position:relative;display:inline-flex}
+.ng-notification-bell{position:relative;display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--border,#303746);border-radius:12px;background:var(--panel,#111722);color:inherit;cursor:pointer}
+.ng-notification-count{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:20px;background:#e34d59;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
+.ng-notification-dropdown{position:absolute;z-index:1000;right:0;top:calc(100% + 10px);width:min(360px,calc(100vw - 28px));max-height:480px;overflow:auto;border:1px solid var(--border,#303746);border-radius:16px;background:var(--panel,#111722);color:var(--text,#f4f6fa);box-shadow:0 18px 50px #0005}
+.ng-notification-dropdown header,.ng-notification-dropdown footer{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--border,#303746)}
+.ng-notification-dropdown header button{border:0;background:none;color:inherit;font-size:22px;cursor:pointer}
+.ng-notification-actions{padding:8px 16px;text-align:right}
+.ng-notification-actions button,.ng-notification-item a,.ng-notification-card-actions a{border:0;background:none;color:var(--accent,#d4af37);cursor:pointer;text-decoration:none;font-size:12px}
+.ng-notification-item{padding:12px 16px;border-top:1px solid var(--border,#303746);display:flex;gap:8px;align-items:center}
+.ng-notification-item.is-unread,.ng-notification-card.is-unread{background:color-mix(in srgb,var(--accent,#d4af37) 8%,transparent)}
+.ng-notification-item-main{display:grid;gap:4px;flex:1;text-align:left;border:0;background:none;color:inherit;cursor:pointer}
+.ng-notification-item-main span,.ng-notification-card p{font-size:13px;opacity:.8}
+.ng-notification-item time,.ng-notification-card time{font-size:11px;opacity:.6}
+.ng-notification-empty,.ng-notification-error{padding:14px 16px}
+.ng-notification-error{color:#e46b72}
+.ng-notification-page{max-width:980px;margin:0 auto;padding:28px 18px;color:var(--text,inherit)}
+.ng-notification-page-heading{display:flex;justify-content:space-between;gap:20px;align-items:center;margin-bottom:24px}
+.ng-notification-page h1{margin:4px 0 8px;font-size:clamp(25px,4vw,34px)}
+.ng-notification-page-heading p{opacity:.7}
+.ng-eyebrow{font-size:11px;letter-spacing:.16em;font-weight:700;color:var(--accent,#d4af37)}
+.ng-notification-page button,.ng-notification-settings button{border:0;border-radius:10px;padding:10px 14px;background:var(--accent,#d4af37);color:#171717;font-weight:700;cursor:pointer}
+.ng-notification-list{display:grid;gap:12px}
+.ng-notification-card{display:flex;justify-content:space-between;gap:16px;padding:18px;border:1px solid var(--border,#303746);border-radius:14px;background:var(--panel,#111722)}
+.ng-notification-card h2{margin:8px 0;font-size:17px}
+.ng-notification-card p{margin:0 0 10px}
+.ng-notification-type{font-size:10px;text-transform:uppercase;letter-spacing:.1em;opacity:.7}
+.ng-notification-card-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.ng-notification-settings{max-width:650px;padding:18px;border:1px solid var(--border,#303746);border-radius:14px;background:var(--panel,#111722)}
+.ng-notification-settings label{display:flex;justify-content:space-between;gap:15px;padding:14px 0;border-bottom:1px solid var(--border,#303746)}
+.ng-notification-settings button{margin-top:18px}
+@media(max-width:600px){.ng-notification-page-heading,.ng-notification-card{align-items:flex-start;flex-direction:column}.ng-notification-card-actions{width:100%}}
