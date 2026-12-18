@@ -1,0 +1,75 @@
+.ng-analytics {
+  display: grid;
+  gap: 1.25rem;
+  color: var(--ng-text, #172033);
+}
+.ng-analytics-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.ng-analytics-header h2 { margin: .2rem 0; font-size: 1.45rem; }
+.ng-analytics-header p { margin: .35rem 0; color: var(--ng-muted, #64748b); }
+.ng-analytics-eyebrow {
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  color: var(--ng-accent, #b68b35) !important;
+}
+.ng-analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: .85rem;
+}
+.ng-analytics-metric {
+  display: grid;
+  gap: .45rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--ng-border, #e2e8f0);
+  border-radius: 14px;
+  background: var(--ng-card, #fff);
+}
+.ng-analytics-metric span { color: var(--ng-muted, #64748b); font-size: .88rem; }
+.ng-analytics-metric strong { font-size: 1.3rem; overflow-wrap: anywhere; }
+.ng-analytics-metric small { color: var(--ng-muted, #64748b); }
+.ng-analytics-section {
+  padding: 1rem;
+  border: 1px solid var(--ng-border, #e2e8f0);
+  border-radius: 14px;
+  background: var(--ng-card, #fff);
+}
+.ng-analytics-section h3 { margin: 0 0 .8rem; font-size: 1.05rem; }
+.ng-analytics-table-wrap { overflow-x: auto; }
+.ng-analytics-table { width: 100%; border-collapse: collapse; text-align: left; }
+.ng-analytics-table th, .ng-analytics-table td {
+  padding: .7rem .5rem;
+  border-bottom: 1px solid var(--ng-border, #e2e8f0);
+}
+.ng-analytics-table th { color: var(--ng-muted, #64748b); font-size: .82rem; }
+.ng-analytics-empty, .ng-analytics-access { color: var(--ng-muted, #64748b); }
+.ng-analytics-warning, .ng-analytics-error {
+  padding: .9rem 1rem;
+  border: 1px solid #f0c36d;
+  border-radius: 10px;
+  background: #fff8e8;
+  color: #744b08;
+}
+.ng-analytics-warning ul { margin-bottom: .4rem; }
+.ng-analytics-actions { display: flex; justify-content: flex-end; margin-bottom: .8rem; }
+.ng-analytics-actions button {
+  padding: .65rem .9rem;
+  border: 0;
+  border-radius: 9px;
+  background: var(--ng-primary, #075331);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+.ng-analytics-actions button:disabled { opacity: .6; cursor: wait; }
+@media (max-width: 560px) {
+  .ng-analytics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ng-analytics-metric { padding: .8rem; }
+  .ng-analytics-metric strong { font-size: 1.05rem; }
+}
