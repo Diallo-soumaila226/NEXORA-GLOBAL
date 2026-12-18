@@ -1,0 +1,40 @@
+.ng-delivery-panel {
+  display: grid;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid #d9dee7;
+  border-radius: 12px;
+  background: var(--delivery-surface, #fff);
+  color: var(--delivery-text, #172033);
+}
+.ng-delivery-panel h2 { margin: 0; font-size: 1.2rem; }
+.ng-delivery-form, .ng-delivery-panel label { display: grid; gap: .4rem; }
+.ng-delivery-form { gap: .8rem; }
+.ng-delivery-panel input, .ng-delivery-panel select {
+  width: 100%; box-sizing: border-box; padding: .65rem;
+  border: 1px solid #b9c2d0; border-radius: 8px; font: inherit;
+}
+.ng-delivery-panel button {
+  padding: .7rem 1rem; border: 0; border-radius: 8px;
+  background: #174ea6; color: white; cursor: pointer; font: inherit;
+}
+.ng-delivery-methods { display: flex; flex-wrap: wrap; gap: 1rem; }
+.ng-delivery-methods label { display: flex; align-items: center; gap: .4rem; }
+.ng-delivery-methods input { width: auto; }
+.ng-delivery-row {
+  display: flex; flex-wrap: wrap; align-items: center;
+  justify-content: space-between; gap: .75rem;
+  padding: .75rem 0; border-top: 1px solid #e5e9f0;
+}
+.ng-delivery-status {
+  display: inline-block; padding: .25rem .6rem; border-radius: 999px;
+  background: #edf1f7; font-size: .85rem;
+}
+.ng-status-delivered { background: #dcfce7; color: #166534; }
+.ng-status-failed, .ng-status-cancelled, .ng-status-returned {
+  background: #fee2e2; color: #991b1b;
+}
+.ng-status-in_transit, .ng-status-out_for_delivery { background: #dbeafe; color: #1e40af; }
+.ng-delivery-timeline { display: grid; gap: .8rem; padding-left: 1.3rem; }
+.ng-delivery-timeline li { padding-left: .2rem; }
+.ng-delivery-timeline p { margin: .25rem 0; }
