@@ -1,0 +1,20 @@
+.ng-promotion-banner{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:14px 18px;border-radius:14px;background:#111827;color:#fff;border:1px solid #d4af37;margin:14px 0}
+.ng-promotion-banner strong{color:#f2ce65}.ng-promo-panel,.ng-promo-form,.ng-coupon-form{color:inherit}
+.ng-promo-panel{padding:22px;border:1px solid #293244;border-radius:16px;background:#0c1220}
+.ng-promo-heading{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}
+.ng-promo-heading h1{margin:4px 0}.ng-eyebrow{letter-spacing:.14em;color:#d4af37;font-size:.75rem}
+.ng-promo-table-wrap{overflow-x:auto}.ng-promo-table{width:100%;border-collapse:collapse;min-width:650px}
+.ng-promo-table th,.ng-promo-table td{text-align:left;padding:13px;border-bottom:1px solid #293244}
+.ng-promo-table small{display:block;opacity:.7;margin-top:4px}.ng-status{padding:4px 9px;border-radius:20px;background:#3b4250;font-size:.8rem}
+.ng-status.ng-on{background:#123c30;color:#7de0b7}
+.ng-promo-form{padding:22px;border:1px solid #293244;border-radius:16px;background:#0c1220;display:grid;gap:14px}
+.ng-promo-form label,.ng-coupon-form label{display:grid;gap:6px;font-size:.9rem}
+.ng-promo-form input,.ng-promo-form select,.ng-coupon-form input{width:100%;min-width:0;padding:11px 12px;border-radius:9px;border:1px solid #465064;background:#111827;color:inherit;box-sizing:border-box}
+.ng-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.ng-promo-form button,.ng-coupon-row button,.ng-secondary-btn,.ng-danger-btn{border:0;border-radius:9px;padding:11px 15px;cursor:pointer}
+.ng-promo-form>button,.ng-coupon-row button{background:#d4af37;color:#111;font-weight:700}
+.ng-secondary-btn{background:#263247;color:#fff}.ng-danger-btn{background:#512b32;color:#ffd5d5}
+.ng-check{display:flex!important;align-items:center;gap:9px}.ng-check input{width:auto}
+.ng-coupon-form{display:grid;gap:8px}.ng-coupon-row{display:flex;gap:8px}.ng-coupon-row input{flex:1}
+.ng-coupon-message{font-size:.88rem}.ng-error{color:#ff9c9c}
+@media(max-width:600px){.ng-form-grid{grid-template-columns:1fr}.ng-promo-heading{align-items:flex-start;flex-direction:column}.ng-coupon-row{flex-direction:column}}
